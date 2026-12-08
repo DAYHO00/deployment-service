@@ -1,4 +1,4 @@
-name: Spring Boot CI
+name: Spring Boot CI/CD
 
 on:
   push:
@@ -6,6 +6,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: deployment-main
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -38,3 +42,19 @@ jobs:
 
       - name: Docker Image Push
         run: docker push dayho00/deployment-app:latest
+
+  deploy:
+    needs: build
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Deploy to EC2
+        run: |
+          sudo docker pull dayho00/deployment-app:latest
+          sudo docker stop deployment-container || true
+          sudo docker rm deployment-container || true
+          sudo docker run -d \
+            -p 8080:8080 \
+            --restart unless-stopped \
+            --name deployment-container \
+            dayho00/deployment-app:latest
