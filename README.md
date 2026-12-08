@@ -3,12 +3,6 @@
 
 > Spring Boot 애플리케이션의 로컬 실행부터 Docker 컨테이너화, AWS EC2 배포, GitHub Actions를 활용한 자동 배포까지 구축하는 실습 프로젝트입니다.
 
-![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?logo=springboot&logoColor=white)
-![Gradle](https://img.shields.io/badge/Gradle-02303A?logo=gradle&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-EC2-FF9900)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
 
 ## 01. 프로젝트 목표
 
